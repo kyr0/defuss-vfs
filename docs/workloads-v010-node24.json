@@ -1,0 +1,202 @@
+{
+  "runtime": "Node v24.22.3",
+  "platform": "linux x64",
+  "backend": "file",
+  "runs": [
+    {
+      "chunkSize": 16384,
+      "rows": [
+        {
+          "name": "stream PUT 4 MiB",
+          "n": 8,
+          "logicalBytes": 4194304,
+          "readBytes": 0,
+          "writtenBytes": 33554432,
+          "medianMs": 99.151,
+          "p95Ms": 124.294
+        },
+        {
+          "name": "stream GET 4 MiB",
+          "n": 12,
+          "logicalBytes": 4194304,
+          "readBytes": 50331648,
+          "writtenBytes": 0,
+          "medianMs": 52.371,
+          "p95Ms": 122.58
+        },
+        {
+          "name": "random 4 KiB overwrite",
+          "n": 64,
+          "logicalBytes": 4096,
+          "readBytes": 1048576,
+          "writtenBytes": 1048576,
+          "medianMs": 2.02,
+          "p95Ms": 4.767
+        },
+        {
+          "name": "stream GET 4 MiB after 64 overwrites",
+          "n": 12,
+          "logicalBytes": 4194304,
+          "readBytes": 50331648,
+          "writtenBytes": 0,
+          "medianMs": 43.31,
+          "p95Ms": 55.894
+        },
+        {
+          "name": "append 4 KiB",
+          "n": 96,
+          "logicalBytes": 4096,
+          "readBytes": 589824,
+          "writtenBytes": 983040,
+          "medianMs": 1.168,
+          "p95Ms": 1.998
+        }
+      ],
+      "idleHead": {
+        "n": 9,
+        "medianMs": 0.044,
+        "p95Ms": 0.109
+      },
+      "headDuring16MiBPut": {
+        "n": 9,
+        "medianMs": 312.899,
+        "p95Ms": 495.826
+      },
+      "rangeDuring16MiBPut": {
+        "n": 9,
+        "medianMs": 313.115,
+        "p95Ms": 496.353
+      }
+    },
+    {
+      "chunkSize": 65536,
+      "rows": [
+        {
+          "name": "stream PUT 4 MiB",
+          "n": 8,
+          "logicalBytes": 4194304,
+          "readBytes": 0,
+          "writtenBytes": 33554432,
+          "medianMs": 35.685,
+          "p95Ms": 56.457
+        },
+        {
+          "name": "stream GET 4 MiB",
+          "n": 12,
+          "logicalBytes": 4194304,
+          "readBytes": 50331648,
+          "writtenBytes": 0,
+          "medianMs": 17.883,
+          "p95Ms": 23.58
+        },
+        {
+          "name": "random 4 KiB overwrite",
+          "n": 64,
+          "logicalBytes": 4096,
+          "readBytes": 4194304,
+          "writtenBytes": 4194304,
+          "medianMs": 1.79,
+          "p95Ms": 5.821
+        },
+        {
+          "name": "stream GET 4 MiB after 64 overwrites",
+          "n": 12,
+          "logicalBytes": 4194304,
+          "readBytes": 50331648,
+          "writtenBytes": 0,
+          "medianMs": 14.002,
+          "p95Ms": 25.578
+        },
+        {
+          "name": "append 4 KiB",
+          "n": 96,
+          "logicalBytes": 4096,
+          "readBytes": 2949120,
+          "writtenBytes": 3342336,
+          "medianMs": 1.343,
+          "p95Ms": 3.137
+        }
+      ],
+      "idleHead": {
+        "n": 9,
+        "medianMs": 0.033,
+        "p95Ms": 0.054
+      },
+      "headDuring16MiBPut": {
+        "n": 9,
+        "medianMs": 123.889,
+        "p95Ms": 191.228
+      },
+      "rangeDuring16MiBPut": {
+        "n": 9,
+        "medianMs": 124.146,
+        "p95Ms": 191.474
+      }
+    },
+    {
+      "chunkSize": 262144,
+      "rows": [
+        {
+          "name": "stream PUT 4 MiB",
+          "n": 8,
+          "logicalBytes": 4194304,
+          "readBytes": 0,
+          "writtenBytes": 33554432,
+          "medianMs": 15.469,
+          "p95Ms": 20.091
+        },
+        {
+          "name": "stream GET 4 MiB",
+          "n": 12,
+          "logicalBytes": 4194304,
+          "readBytes": 50331648,
+          "writtenBytes": 0,
+          "medianMs": 7.707,
+          "p95Ms": 14.157
+        },
+        {
+          "name": "random 4 KiB overwrite",
+          "n": 64,
+          "logicalBytes": 4096,
+          "readBytes": 16777216,
+          "writtenBytes": 16777216,
+          "medianMs": 2.306,
+          "p95Ms": 9.142
+        },
+        {
+          "name": "stream GET 4 MiB after 64 overwrites",
+          "n": 12,
+          "logicalBytes": 4194304,
+          "readBytes": 50331648,
+          "writtenBytes": 0,
+          "medianMs": 7.106,
+          "p95Ms": 14.706
+        },
+        {
+          "name": "append 4 KiB",
+          "n": 96,
+          "logicalBytes": 4096,
+          "readBytes": 10289152,
+          "writtenBytes": 10682368,
+          "medianMs": 1.399,
+          "p95Ms": 3.895
+        }
+      ],
+      "idleHead": {
+        "n": 9,
+        "medianMs": 0.025,
+        "p95Ms": 0.063
+      },
+      "headDuring16MiBPut": {
+        "n": 9,
+        "medianMs": 50.528,
+        "p95Ms": 63.326
+      },
+      "rangeDuring16MiBPut": {
+        "n": 9,
+        "medianMs": 51.919,
+        "p95Ms": 63.453
+      }
+    }
+  ]
+}

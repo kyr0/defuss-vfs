@@ -1,0 +1,66 @@
+bun test v1.4.5 (a7733435c)
+
+test/interfaces.test.ts:
+(pass) Bun file: lazy reference, nested writes, JSON, slices, response bodies, sink and MIME [274.98ms]
+(pass) RPC HTTP client: schema discovery, binary payload, range, prefix pages, stat DTO and remote handle [307.13ms]
+(pass) native Bun differential: lazy slice formats, writer flush, createPath and file descriptor overloads [42.72ms]
+(pass) RPC streaming upload/download endpoints preserve multi-chunk binary data [246.90ms]
+(pass) streamed writes publish atomically; readers keep a consistent version through overwrite and GC [20.32ms]
+(pass) object listing returns addressable UTF-8 keys alongside byte-only POSIX filenames [17.51ms]
+
+test/host.test.ts:
+(pass) browser host encodes and decodes every Node encoding like the native Buffer [25.44ms]
+(pass) browser host callbackify settles callbacks like util.callbackify [1.29ms]
+(pass) browser host fileURLToPath matches url.fileURLToPath for POSIX file URLs [3.09ms]
+(pass) browser host posix paths match path.posix [1.73ms]
+(pass) browser host Dirent predicates match the native Dirent for every type code [0.45ms]
+(pass) browser host fs constants and errno numbers equal the native Linux values [0.29ms]
+
+test/core.test.ts:
+(pass) Node promise method inventory [8.15ms]
+(pass) native differential: tree, link traversal, timestamps, copies, modes, directory entries [43.14ms]
+(pass) native differential: holes, overwrite, truncate and shrink/regrow across chunk boundaries [21.80ms]
+(pass) native differential: handle survives replacement, unlink, and positional reads leave cursor alone [18.32ms]
+(pass) native differential: exclusive flags, cyclic links, missing components and directories [8.81ms]
+(pass) native differential: raw byte names including invalid UTF-8, file URLs and Dir async iteration [11.69ms]
+(pass) native differential: recursive cp, glob, dir cleanup and create/dispose temporary directory [45.17ms]
+(pass) concurrent append, mutually exclusive create, hardlink identity and unlink with open writer [50.12ms]
+(pass) callback fds, numeric read/write, streams and WHATWG BYOB reader [14.44ms]
+(pass) watch iterator observes committed writes and aborts pending reads [11.48ms]
+(pass) permissions, no access through non-searchable parents, distinct mounted volumes [4.72ms]
+(pass) foreign descriptors cannot cross mount boundaries [8.81ms]
+(pass) runtime stream classes use mounted fds for buffered UTF-8 writes and FileHandle.readLines [14.43ms]
+
+test/persistence.test.ts:
+(pass) real backend: second-process exclusion, SIGKILL before and after publication, orphan cleanup [3344.98ms]
+(pass) disk format: metadata contains chunk references, copy-on-write shares chunks, last link frees them [19.09ms]
+(pass) storage faults leave old data visible; interrupted cleanup is recoverable [10.47ms]
+(pass) range read requests only requested bytes from defuss-storage [3.61ms]
+(pass) uncertain metadata publication fences further work and retains both possible generations for remount [17.14ms]
+
+test/differential.test.ts:
+(pass) seeded native differential: 400 namespace and file mutations, byte and inode-link state after every operation [398.84ms]
+(pass) glob native differential: globstars, braces, literal subpaths, dotfiles, exclusions, and Dirent results [49.63ms]
+
+test/v020.test.ts:
+(pass) cp differential for existing file, directory, symlink, hard link, held descriptor and force modes [142.82ms]
+(pass) recursive mkdir differential for dangling links, nested links and genuine directory targets [14.49ms]
+(pass) snapshot reads finish while PUT flush is gated, including the old version of its own key [13.56ms]
+(pass) overlap ranged read, stream cancellation, unlink, overwrite and collection without losing pinned bytes [21.67ms]
+(pass) close drains admitted reads and same-handle operations and releases idle stream pins [13.13ms]
+(pass) conditional writers publish once, fail stale deletes and streamed commits, preserve aliases and prevent ABA [18.95ms]
+(pass) adaptive extents match native after sparse writes, partial pages, cloned ranges, truncation and remount [254.12ms]
+(pass) opens genuine v0.1 disk volume, preserves blob identities, legacy revisions and hardlinks across upgrade [58.33ms]
+2026-11-22T14:42:37.653Z ERROR defuss-rpc rpc function threw namespace=Vfs method=delete error="PRECONDITION_FAILED: object revision does not match"
+(pass) RPC reports conditional conflicts and carries the snapshot revision through streaming HTTP [67.24ms]
+(pass) bounded blob I/O for aligned and page-crossing 4 KiB overwrites, with byte-for-byte readback [9.38ms]
+(pass) empty publications advance revision while read, timestamp update and zero-byte fd write preserve it [3.29ms]
+(pass) cp of a symlink preserves an existing regular file and matches native replacement of existing links [36.16ms]
+(pass) a failed fragmented read drains its sibling I/O before releasing the old blobs [4.79ms]
+
+test/mime.test.ts:
+(pass) lookup matches mime-types for every mime-db extension, path and non-extension name [6.30ms]
+
+ 46 pass
+ 0 fail
+Ran 46 tests across 7 files. [6.21s]

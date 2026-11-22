@@ -1,0 +1,113 @@
+{
+  "name": "defuss-vfs",
+  "version": "0.3.0",
+  "description": "An isomorphic virtual filesystem for Node.js, Bun and browsers (OPFS) over defuss-storage and defuss-dbsonl with a familiar API.",
+  "license": "MIT",
+  "author": "Aron Homberg",
+  "homepage": "https://vfs.defuss.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kyr0/defuss-vfs.git"
+  },
+  "bugs": "https://github.com/kyr0/defuss-vfs/issues",
+  "keywords": [
+    "vfs",
+    "filesystem",
+    "fs",
+    "opfs",
+    "browser",
+    "bun",
+    "node",
+    "virtual-filesystem",
+    "object-storage",
+    "isomorphic"
+  ],
+  "type": "module",
+  "packageManager": "npm@11.20.0",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./browser": {
+      "import": {
+        "types": "./dist/browser.d.mts",
+        "default": "./dist/browser.mjs"
+      },
+      "require": {
+        "types": "./dist/browser.d.cts",
+        "default": "./dist/browser.cjs"
+      }
+    }
+  },
+  "imports": {
+    "#host": {
+      "vfs-source": "./src/host.node.ts",
+      "node": {
+        "import": "./dist/host.node.mjs",
+        "require": "./dist/host.node.cjs"
+      },
+      "default": {
+        "import": "./dist/host.browser.mjs",
+        "require": "./dist/host.browser.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "pkgroll --clean-dist --target=node24.15 --srcdist examples:dist/examples --srcdist src:dist -i dist/examples/serve.mjs",
+    "mime-table": "node scripts/mime-table.ts",
+    "prepack": "npm run build",
+    "test": "node --conditions=vfs-source --test test/*.test.ts",
+    "test:bun": "bun test --conditions=vfs-source test",
+    "serve": "node --conditions=vfs-source examples/serve.ts",
+    "check": "tsc -p tsconfig.json",
+    "lint": "oxlint --deny-warnings src test examples bench scripts e2e && tsc -p tsconfig.json",
+    "bench": "node --conditions=vfs-source bench/storage.ts",
+    "bench:workloads": "node --conditions=vfs-source bench/workloads.ts"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "dependencies": {
+    "buffer": "6.0.3",
+    "defuss-dbsonl": "0.9.0",
+    "defuss-storage": "0.4.1",
+    "events": "3.3.0",
+    "minimatch": "11.0.9",
+    "path-browserify": "1.0.1"
+  },
+  "peerDependencies": {
+    "@types/node": ">=24.10.1"
+  },
+  "peerDependenciesMeta": {
+    "@types/node": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "defuss-rpc": "3.0.0",
+    "esbuild": "0.28.2",
+    "mime-db": "1.54.0",
+    "mime-types": "3.0.2",
+    "oxlint": "1.92.0",
+    "pkgroll": "2.29.0",
+    "playwright": "1.65.0",
+    "typescript": "5.9.3"
+  }
+}

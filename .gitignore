@@ -1,0 +1,13 @@
+.env
+var/*
+tmp/*
+output/*
+input/*
+!input/e2e-sample.bin
+.DS_Store
+dist/
+.vae/SWARM_STATUS.yaml
+node_modules/
+coverage/
+.cache/
+__pycache__/

@@ -1,0 +1,45 @@
+{
+  "runtime": "Bun 1.4.5",
+  "os": "linux x64",
+  "chunkBytes": 262144,
+  "backend": "createFileBackend",
+  "warmPageCache": true,
+  "rows": [
+    {
+      "operation": "overwrite 4 MiB",
+      "n": 20,
+      "medianMs": 11.48,
+      "p95Ms": 16.134
+    },
+    {
+      "operation": "read 4 MiB",
+      "n": 40,
+      "medianMs": 4.474,
+      "p95Ms": 8.1
+    },
+    {
+      "operation": "read 4 KiB range",
+      "n": 150,
+      "medianMs": 0.181,
+      "p95Ms": 0.507
+    },
+    {
+      "operation": "put new 4 KiB key",
+      "n": 100,
+      "medianMs": 1.042,
+      "p95Ms": 1.935
+    },
+    {
+      "operation": "list prefix (100 keys)",
+      "n": 100,
+      "medianMs": 0.184,
+      "p95Ms": 0.38
+    },
+    {
+      "operation": "copy 4 MiB using shared chunks",
+      "n": 25,
+      "medianMs": 0.611,
+      "p95Ms": 3.553
+    }
+  ]
+}
